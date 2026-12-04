@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="utf-8" />
+	<title>Bit Art</title>
+	<link href="https://fonts.googleapis.com/css?family=Press+Start+2P" rel="stylesheet">
+	<link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+
+	<div id="project-name">
+		Name your project: <input type="text" id="projectName" placeholder="Project Name">
+	</div>
+
+	<div id="gridContainer"></div>
+	<header>
+		<h1>Bit Art</h1>
+	</header>
+
+	<div id="button-container">
+		<button id="saveButton">Save</button>
+		<button id="clearButton">Clear</button>
+	</div>
+	<div id="colorChooser">
+		<h2>Color Pallete</h2>
+
+		<div id="color-pallete">
+			<!-- <span class="cell" value="aqua" style="background-color: aqua;"></span>
+			<span class="cell" value="Bisque" style="background-color: Bisque;"></span>
+			<span class="cell" value="black" style="background-color: black;"></span>
+			<span class="cell" value="blue" style="background-color: blue;"></span>
+			<span class="cell" value="brown" style="background-color: brown;"></span>
+			<span class="cell" value="chocolate" style="background-color: chocolate;"></span>
+			<span class="cell" value="cyan" style="background-color: cyan;"></span>
+			<span class="cell" value="DarkGray" style="background-color: DarkGray;"></span>
+			<span class="cell" value="green" style="background-color: green;"></span>
+			<span class="cell" value="red" style="background-color: red;"></span>
+			<span class="cell" value="magenta" style="background-color: magenta;"></span>
+			<span class="cell" value="orange" style="background-color: orange;"></span>
+			<span class="cell" value="tan" style="background-color: tan;"></span>
+			<span class="cell" value="white" style="background-color: white;"></span>
+			<span class="cell" value="wheat" style="background-color: wheat;"></span>
+			<span class="cell" value="WhiteSmoke" style="background-color: WhiteSmoke;"></span>
+			<span class="cell" value="yellow" style="background-color: yellow;"></span>  -->
+		</div>
+
+		<h3>Custom Color Picker</h3>
+		<div>
+			Enter hex Code: <input type="color" id="colorPicker" value="#ff0000">
+			<button id="addColor">Add to Pallete</button>
+		</div>
+	</div>
+
+	<div id="saved-projects">
+		<h2>Saved Projects</h2>
+		<ul id="projectList">
+			<!-- Saved projects will be added here -->
+		</ul>
+	</div>
+	<script>
+
+		let colors = ["aqua", "black", "blue", "brown", "chocolate", "DarkGray", "green", "red", "magenta", "orange", "tan", "white", "wheat", "yellow"];
+		let colorPalete = document.querySelector("#color-pallete");
+		for (let i = 0; i < colors.length; i++) {
+			let colorCell = document.createElement('span');
+			colorCell.style.backgroundColor = colors[i];
+			colorCell.setAttribute("value", colors[i]);
+			colorCell.onclick = (e) => {
+				color = e.target.getAttribute("value");
+				colorCell.style.border = "4px solid black";
+				console.log(color);
+			}
+
+			colorPalete.appendChild(colorCell);
+		}
+		
+		const numCols = 30;
+		const numRows = 20;
+		const cellWidth = 25;
+		const cellSpacing = 1;
+
+		const container = document.querySelector("#gridContainer");
+
+		const span = document.createElement('span');
+		span.className = 'cell';
+
+		const cells = [];
+
+		for (let row = 0; row < numRows; row++) {
+			cells.push([]);
+			for (let col = 0; col < numCols; col++) {
+				let cell = span.cloneNode();
+				cell.style.left = `${col * (cellWidth + cellSpacing)}px`;
+				cell.style.top = `${row * (cellWidth + cellSpacing)}px`;
+				container.appendChild(cell);
+				cells[row][col] = cell;
+			}
+		}
+
+		let color = "red";
+
+		container.onclick = fillCell;
+
+		function fillCell(e) {
+			let rect = container.getBoundingClientRect();
+			let mouseX = e.clientX - rect.left;
+			let mouseY = e.clientY - rect.top;
+			let columnWidth = cellWidth + cellSpacing;
+			let col = Math.floor(mouseX / columnWidth);
+			let row = Math.floor(mouseY / columnWidth);
+			let selectedCell = cells[row][col];
+			selectedCell.className = 'cellSelected';
+			selectedCell.style.backgroundColor = color;
+			console.log(`${col}, ${row}`);
+
+		}
+
+
+
+		let mouseIsDown = false;
+
+		container.onmousemove = (e) => {
+			e.preventDefault();
+			if (mouseIsDown) fillCell(e);
+		}
+
+		container.onmousedown = (e) => {
+			e.preventDefault();
+			mouseIsDown = true;
+		};
+
+		window.onmouseup = (e) => {
+			e.preventDefault();
+			mouseIsDown = false;
+		}
+
+		document.querySelector("#colorChooser").onchange = (e) => {
+			color = e.target.value;
+		}
+
+		document.querySelector("#clearButton").onclick = (e) => {
+			for (let row = 0; row < numRows; row++) {
+				for (let col = 0; col < numCols; col++) {
+					let cell = cells[row][col];
+					cell.className = 'cell';
+					cell.style.backgroundColor = "white";
+				}
+			}
+		}
+
+		document.querySelector("#addColor").onclick = (e) => {
+			let newColor = document.querySelector("#colorPicker").value;
+			let colorCell = document.createElement('span');
+			colorCell.style.backgroundColor = newColor;
+			colorCell.setAttribute("value", newColor);
+			colorCell.onclick = (e) => {
+				color = e.target.getAttribute("value");
+				colorCell.style.border = "4px solid black";
+				console.log(color);
+			}
+			colorPalete.appendChild(colorCell);
+		}
+	</script>
+</body>
+
+</html>
