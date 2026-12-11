@@ -1,35 +1,36 @@
 
-
 body{
     display: grid;
     grid-template-areas: 
-        "header header"
-        "project-name project-name"
-        "canvas colorChooser"
-        "buttons newColor"
-        "saved-projects saved-projects"
-        "footer footer";
-    grid-template-columns: 780px 1fr;
-    grid-template-rows: auto auto auto 0.25fr auto 200px; 
+        "header header header"
+        ". project-name ."
+        ". canvas ."
+        ". toolbar ."
+        ". colorChooser ."
+        ". saved-projects ."
+        "footer footer footer";
+    grid-template-columns: 1fr 750px 1fr;
+    grid-template-rows: auto auto auto auto auto auto; 
     font-family: 'Press Start 2P';
+    background-color: gainsboro;
 }
+
 
 header{
     grid-area: header;
     text-align: center;
+    background-color: #7b7b7b;
 }
 
 span.cell{
-		height:23px;
-		width:23px;
-		border:1px solid purple; /* actual width & height is 25px because of border */
-		background-color: #ccc;
+		height:25px;
+		width:25px;
+		background-color: #ffffff;
 		padding:0;
 		margin:0;
         position: absolute;
 }
 
-/* Get rid of the cell border when it is selected */
 span.cellSelected {
     height: 25px;
     width: 25px;
@@ -39,21 +40,66 @@ span.cellSelected {
     position: absolute;
 }
 
+
+#toolbar {
+    grid-area: toolbar;
+    justify-self: stretch;
+    align-self: stretch;
+    display: flex;
+    flex-direction: row;
+    padding: 12px;
+    background-color: #7b7b7b;
+    height: auto;
+    margin: 0;
+}
+
+#toolbar button {
+    position: relative;
+}
+
+#toolbar button:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #222;
+    color: #fff;
+    padding: 6px 10px;
+    font-family: 'Press Start 2P';
+    font-size: 0.75rem;
+    white-space: nowrap;
+    z-index: 10;
+}
+
 #gridContainer {
     grid-area: canvas;
     padding: 0;
     display: block;
     position: relative;
-    width: 780px;
-    height: 520px;
+    width: 750px;
+    height: 500px;
+}
+
+#gridContainer.pencil-cursor {
+    cursor: url() 0 24, crosshair;
+}
+
+#gridContainer.eraser-cursor {
+    cursor: url() 12 12, cell;
+}
+
+#gridContainer.eyedropper-cursor {
+    cursor: url() 2 20, pointer;
 }
 
 #colorChooser {
     grid-area: colorChooser;
-    justify-self: center;
-    align-self: start;
-    width: fit-content;
+    justify-self: stretch;
+    text-align: center;
+    padding: 15px;
     background-color: #7b7b7b;
+    margin: 10px;
 }
 
 #color-pallete {
@@ -84,10 +130,14 @@ h1 {
 
 #saved-projects {
     grid-area: saved-projects;
+    text-align: center;
 }
 
 footer {
     grid-area: footer;
+    background-color: #8f8f8f;
+    color: white;
+    text-align: center;
 }
 
 #button-container{
@@ -99,12 +149,14 @@ footer {
 
 #button-container button{
     font-family: 'Press Start 2P';
-    width: 100px;
-    height: 30px;
-    font-size: 1em;
+    min-width: 110px;
+    padding: 8px 12px;
+    height: auto;
+    font-size: 0.75em;
     background-color: #ccc;
     border: 1px solid purple;
     border-radius: 5px;
+    cursor: pointer;
 }
 
 #button-container button:hover{
