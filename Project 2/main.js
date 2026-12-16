@@ -13,12 +13,24 @@ function init(){
     //Hook up the search bar (searches when you hit Enter)
     document.querySelector(".search-bar").addEventListener("keyup", function(event) {
         if (event.key === "Enter") {
+            let recent = document.querySelector("#last-search");
+            let searched = document.createElement("li");
             let term = this.value.trim().toLowerCase();
-            //if(term.includes(" ")){
-            //    let firstHalf = term.substring(0, term.indexOf(" "));
-            //    let secondHalf = term.substring(term.indexOf(" ") + 1);
-            //    term = firstHalf + " " + secondHalf;
-            //}
+            if(term.includes(" ")){
+                searched.innerHTML = term;
+
+                let firstHalf = term.substring(0, term.indexOf(" "));
+                let secondHalf = term.substring(term.indexOf(" ") + 1);
+                term = secondHalf + " " + firstHalf;
+
+                searched.onclick = () => searchBreed(term);
+            }
+            else{
+                searched.innerHTML = term;
+                searched.onclick = () => searchBreed(term);
+            }
+
+            recent.appendChild(searched);
 
             if(term) searchBreed(term);
         }
@@ -63,7 +75,10 @@ function searchBreed(breedPath){
     breedPath = breedPath.replace(" ", "/"); 
     
     const url = "https://dog.ceo/api/breed/" + breedPath + "/images";
-    document.querySelector("#status").innerHTML = `Showing results for: <b>${breedPath.replace("/"," ")}</b>`;
+
+    //reformat string if there is a space
+    let correctFormat = breedPath.substring(breedPath.indexOf("/") + 1) + " " + breedPath.substring(0, breedPath.indexOf("/"))
+    document.querySelector("#status").innerHTML = `Showing results for: <b>${correctFormat}</b>`;
     
     fetchImages(url);
 }
